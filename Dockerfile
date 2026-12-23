@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # ---- fetch stage -------------------------------------------------
-FROM alpine:3.22 AS fetch
+FROM alpine:latest AS fetch
 
 ARG PB_VERSION=0.43.3
 ARG TARGETARCH=amd64
@@ -18,7 +18,7 @@ RUN unzip /tmp/pb.zip -d /pb/ \
     && chmod +x /pb/pocketbase
 
 # ---- runtime stage -----------------------------------------------
-FROM alpine:3.22
+FROM alpine:latest
 
 # ca-certificates: outbound TLS for S3 backups, SMTP and OAuth providers
 # tzdata: lets TZ set local time for JS hooks (the backup cron always runs in UTC)
